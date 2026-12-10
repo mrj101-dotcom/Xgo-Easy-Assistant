@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<!-- Garland Easy Assistant — v1.3.0 — single file, no external requests, works offline -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garland Easy Assistant — tap to talk</title>
+<style>
+  * { box-sizing: border-box; }
+  :root { --navy:#0b1f3a; --teal:#0f766e; --gold:#ffcd00; --bg:#f4f7fa; --card:#ffffff; --ink:#12233d; --muted:#5b6b7f; --line:#d7dee8; }
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 20px;
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--bg);
+    margin: 0;
+    padding: 0;
+  }
+  body.large-text { font-size: 23px; }
+  header { background: var(--navy); color: #fff; padding: 16px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  header h1 { font-size: 28px; margin: 0; }
+  .ver { background: var(--teal); color: #fff; padding: 2px 10px; border-radius: 20px; font-weight: bold; font-size: 14px; }
+  nav { display: flex; gap: 8px; flex-wrap: wrap; padding: 12px 16px 0; max-width: 860px; margin: 0 auto; }
+  .navbtn { background: #fff; color: var(--navy); border: 2px solid var(--navy); border-radius: 20px; padding: 10px 18px; font-size: 18px; font-weight: bold; cursor: pointer; }
+  .navbtn.active { background: var(--navy); color: #fff; }
+  main { max-width: 860px; margin: 0 auto; padding: 16px; }
+  .screen { display: none; }
+  .screen.active { display: block; }
+  h2 { font-size: 22px; margin: 24px 0 8px 0; color: var(--navy); }
+  p { margin: 8px 0; }
+  .top {
+    background: var(--teal);
+    color: #ffffff;
+    border-radius: 16px;
+    padding: 20px;
+  }
+  .top p { font-size: 20px; }
+  .reply {
+    background: #ffffff;
+    border: 4px solid var(--teal);
+    border-radius: 16px;
+    padding: 20px;
+    min-height: 110px;
+    font-size: 22px;
+    margin-top: 16px;
+  }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+  button {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 20px;
+    font-weight: bold;
+    color: #111111;
+    background: var(--gold);
+    border: 3px solid #111111;
+    border-radius: 16px;
+    padding: 18px 20px;
+    min-width: 140px;
+    min-height: 80px;
+    cursor: pointer;
+  }
+  button:hover, button:focus { background: #ffe066; outline: 4px solid var(--teal); }
+  button.green { background: var(--teal); color: #ffffff; }
+  button.white { background: #ffffff; }
+  button.red { background: #ffdddd; }
+  button.navy { background: var(--navy); color: #fff; }
+  .pic {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 150px;
+  }
+  .pic .symbol { font-size: 56px; line-height: 1; }
+  .pic .word { font-size: 22px; }
+  #typing-box { margin-top: 16px; }
+  #typing-box input {
+    font-size: 20px;
+    padding: 16px;
+    width: 100%;
+    border: 3px solid #111111;
+    border-radius: 12px;
+  }
+  .note {
+    font-size: 18px;
+    background: #ffffff;
+    border: 2px solid #111111;
+    border-radius: 12px;
+    padding: 12px;
+    margin-top: 24px;
+  }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin: 14px 0; }
+  .card h2 { margin-top: 0; }
+  .setting { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 12px 0; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Easy Assistant</h1>
+  <span class="ver">v1.3.0</span>
+</header>
+
+<main>
+<div class="top">
+  <p style="margin:0">Hello. I am your Easy Assistant. I am here to help you. Tap a picture. Or tap a big button. No rush. We go slow.</p>
+</div>
+
+<div class="row">
+  <button class="green" id="speak-toggle" onclick="toggleVoice()">🔊 Voice: ON</button>
+  <button class="white" onclick="hearIt()">🔊 Hear it again</button>
+</div>
+<p id="voice-note">Voice is on. I will read my words out loud, if your device can do it.</p>
+
+<div class="reply" id="reply" aria-live="polite">Hello! Tap a picture below. I will help you.</div>
+
+<nav aria-label="Screens">
+  <button type="button" class="navbtn active" data-screen="screen-pictures" onclick="showScreen('screen-pictures')">Pictures</button>
+  <button type="button" class="navbtn" data-screen="screen-day" onclick="showScreen('screen-day')">My day</button>
+  <button type="button" class="navbtn" data-screen="screen-feelings" onclick="showScreen('screen-feelings')">Feelings</button>
+  <button type="button" class="navbtn" data-screen="screen-help" onclick="showScreen('screen-help')">Help &amp; Ask</button>
+  <button type="button" class="navbtn" data-screen="screen-settings" onclick="showScreen('screen-settings')">Settings</button>
+  <button type="button" class="navbtn" data-screen="screen-privacy" onclick="showScreen('screen-privacy')">Privacy</button>
+</nav>
+
+<section class="screen active" id="screen-pictures">
+<h2>Tap a picture — no reading or writing needed</h2>
+<p>Tap a picture. I will say the word, and help you.</p>
+<div class="row" id="pictures">
+  <button class="pic" onclick="pictureTap('food', 'I am hungry. I want food. Can I have something to eat, please?')"><span class="symbol">🍎</span><span class="word">Food</span></button>
+  <button class="pic" onclick="pictureTap('drink', 'I am thirsty. I want a drink of water, please.')"><span class="symbol">🥤</span><span class="word">Drink</span></button>
+  <button class="pic" onclick="pictureTap('toilet', 'I need the toilet, please. Can you show me where it is?')"><span class="symbol">🚻</span><span class="word">Toilet</span></button>
+  <button class="pic" onclick="pictureTap('help', 'I need help, please. I do not understand. Can you help me?')"><span class="symbol">🆘</span><span class="word">Help</span></button>
+  <button class="pic" onclick="pictureTap('happy', 'I feel happy. Thank you. Today is a good day.')"><span class="symbol">😊</span><span class="word">Happy</span></button>
+  <button class="pic" onclick="pictureTap('sad', 'I feel sad. I need a kind person to talk to me. That is okay.')"><span class="symbol">😢</span><span class="word">Sad</span></button>
+  <button class="pic" onclick="pictureTap('tired', 'I feel tired. I need to rest for a little while.')"><span class="symbol">😴</span><span class="word">Tired</span></button>
+  <button class="pic" onclick="pictureTap('home', 'I want to go home, please. Home is safe.')"><span class="symbol">🏠</span><span class="word">Home</span></button>
+  <button class="pic" onclick="pictureTap('music', 'I want to listen to music. Music makes me feel good.')"><span class="symbol">🎵</span><span class="word">Music</span></button>
+  <button class="pic" onclick="pictureTap('game', 'I want to play a game. Playing a game is fun.')"><span class="symbol">🎮</span><span class="word">Game</span></button>
+  <button class="pic" onclick="pictureTap('outside', 'I want to go outside for some fresh air. Can we go outside, please?')"><span class="symbol">🌳</span><span class="word">Outside</span></button>
+  <button class="pic" onclick="pictureTap('friend', 'I want to see my friend. Friends are kind.')"><span class="symbol">🧑‍🤝‍🧑</span><span class="word">Friend</span></button>
+</div>
+</section>
+
+<section class="screen" id="screen-day">
+<h2>My day</h2>
+<div class="row">
+  <button onclick="say('Good morning. First, we wake up. Then we eat breakfast. Then we brush our teeth. One step at a time.')">☀️ Morning</button>
+  <button onclick="say('It is lunch time. We eat food. We drink water. Then we rest a little.')">🍽️ Lunch</button>
+  <button onclick="say('It is time to play, or to go for a walk. Then we have dinner. Then we get ready for bed.')">🌙 Evening</button>
+  <button onclick="say('Time for bed. Brush your teeth. Put on your pyjamas. Sleep well. Good night.')">🛏️ Bed time</button>
+</div>
+</section>
+
+<section class="screen" id="screen-feelings">
+<h2>How do I feel?</h2>
+<div class="row">
+  <button onclick="say('You feel happy. That is lovely. Let us enjoy this good feeling.')">😊 Happy</button>
+  <button onclick="say('You feel sad. That is okay. It is okay to feel sad. I am here. Take your time.')">😢 Sad</button>
+  <button onclick="say('You feel worried. That is okay. Breathe in, slow. Breathe out, slow. You are safe.')">😟 Worried</button>
+  <button onclick="say('You feel tired. Your body needs rest. Let us sit down and rest for a little while.')">😴 Tired</button>
+  <button onclick="say('You feel angry. That is okay. Let us stop. Breathe slow. We can talk about it when you are ready.')">😠 Angry</button>
+</div>
+</section>
+
+<section class="screen" id="screen-help">
+<h2>I need help</h2>
+<div class="row">
+  <button class="red" onclick="say('I need help, please. Can a kind person come and help me? Thank you.')">🆘 I need help</button>
+  <button onclick="say('I do not understand. Can you say it again, slow and simple, please?')">❓ I do not understand</button>
+  <button onclick="say('I need a break, please. I need some quiet time. Thank you.')">⏸️ I need a break</button>
+  <button onclick="say('I need to call my support person, please. Can you help me call them?')">📞 Call my support person</button>
+</div>
+
+<div id="typing-box">
+  <h2>Ask me — type, or ask a helper to type</h2>
+  <p>You do not have to type. Typing is only if you want to.</p>
+  <input id="ask" type="text" placeholder="Type here, or tap a picture above" aria-label="Type your question here">
+  <div class="row">
+    <button class="green" onclick="askMe()">Ask</button>
+  </div>
+</div>
+</section>
+
+<section class="screen" id="screen-settings">
+<div class="card">
+<h2>Settings</h2>
+<div class="setting"><button id="tap-mode-btn" onclick="toggleTapMode()">👆 Tap to Talk mode</button><span>Pictures only — no typing.</span></div>
+<div class="setting"><button id="textSizeBtn" onclick="toggleTextSize()">Text size: Normal</button><span>Even larger text.</span></div>
+<div class="setting"><button class="white" onclick="resetAssistant()">Start again</button><span>Back to the hello message.</span></div>
+<p id="offlineStatus">Offline mode: on — everything works without internet.</p>
+</div>
+</section>
+
+<section class="screen" id="screen-privacy">
+<div class="note">
+  <strong>Good to know.</strong> It does not save what you tap or type. It does not know who you are. It is not a doctor, a nurse, or a support worker. If you feel sick, scared, or unsafe, tell a real person you trust, or call for help in your country.
+</div>
+<div class="card">
+<h2>Privacy</h2>
+<p>No account. No tracking. No personal data collected. Everything runs on your device and nothing is sent anywhere. Works offline. Full details in README.md and PRIVACY.md.</p>
+</div>
+</section>
+</main>
+
+<script>
+var voiceOn = true;
+var tapMode = false;
+var largeText = false;
+
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(function (s) { s.classList.toggle("active", s.id === id); });
+  document.querySelectorAll(".navbtn").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-screen") === id); });
+}
+function updateOffline() {
+  var el = document.getElementById("offlineStatus");
+  if (el) el.textContent = navigator.onLine ? "Online — but this app works fully offline too." : "Offline mode: on — everything works without internet.";
+}
+window.addEventListener("online", updateOffline);
+window.addEventListener("offline", updateOffline);
+function toggleTextSize() {
+  largeText = !largeText;
+  document.body.classList.toggle("large-text", largeText);
+  document.getElementById("textSizeBtn").textContent = "Text size: " + (largeText ? "Large" : "Normal");
+  say(largeText ? "Text is now larger." : "Text is now normal size.");
+}
+function resetAssistant() {
+  say("Hello! Tap a picture below. I will help you.");
+}
+
+function speak(text) {
+  if (!voiceOn) { return; }
+  if (!("speechSynthesis" in window)) {
+    document.getElementById("voice-note").textContent = "Voice is not on this device. You can still read the words on the screen.";
+    return;
+  }
+  try {
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.rate = 0.85;
+    u.pitch = 1;
+    window.speechSynthesis.speak(u);
+  } catch (e) {
+    document.getElementById("voice-note").textContent = "Voice did not work on this device. You can still read the words on the screen.";
+  }
+}
+
+function say(text) {
+  document.getElementById("reply").textContent = text;
+  speak(text);
+}
+
+function pictureTap(word, text) {
+  say(word + ". " + text);
+}
+
+function hearIt() {
+  speak(document.getElementById("reply").textContent);
+}
+
+function toggleVoice() {
+  voiceOn = !voiceOn;
+  var b = document.getElementById("speak-toggle");
+  b.textContent = voiceOn ? "🔊 Voice: ON" : "🔇 Voice: OFF";
+  if (!voiceOn) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+  document.getElementById("voice-note").textContent = voiceOn
+    ? "Voice is on. I will read my words out loud, if your device can do it."
+    : "Voice is off. You can read the words on the screen.";
+}
+
+function toggleTapMode() {
+  tapMode = !tapMode;
+  var box = document.getElementById("typing-box");
+  var b = document.getElementById("tap-mode-btn");
+  if (tapMode) {
+    box.classList.add("hidden");
+    b.textContent = "👆 Tap to Talk: ON — tap pictures only";
+    say("Tap to Talk is on. No typing. Just tap a picture.");
+  } else {
+    box.classList.remove("hidden");
+    b.textContent = "👆 Tap to Talk mode";
+    say("Tap to Talk is off. You can tap pictures, or type if you want to.");
+  }
+}
+
+function askMe() {
+  var q = document.getElementById("ask").value.toLowerCase();
+  if (!q.trim()) { say("Please tap a picture, or type a question. I am here to help."); return; }
+  if (q.indexOf("food") !== -1 || q.indexOf("hungry") !== -1 || q.indexOf("eat") !== -1) {
+    say("You are hungry. Let us find some food. What food do you like?");
+  } else if (q.indexOf("drink") !== -1 || q.indexOf("thirsty") !== -1 || q.indexOf("water") !== -1) {
+    say("You are thirsty. Let us get a drink of water.");
+  } else if (q.indexOf("toilet") !== -1 || q.indexOf("bathroom") !== -1) {
+    say("You need the toilet. Let us find it, nice and slow.");
+  } else if (q.indexOf("sad") !== -1 || q.indexOf("upset") !== -1) {
+    say("You feel sad. That is okay. I am here. Take your time.");
+  } else if (q.indexOf("happy") !== -1) {
+    say("You feel happy. That is lovely!");
+  } else if (q.indexOf("tired") !== -1 || q.indexOf("sleep") !== -1) {
+    say("You feel tired. Let us rest for a little while.");
+  } else if (q.indexOf("help") !== -1) {
+    say("I am here to help. Tell a kind person, or tap the Help picture.");
+  } else if (q.indexOf("music") !== -1) {
+    say("You want music. Music is nice. Shall we listen to a happy song?");
+  } else if (q.indexOf("home") !== -1) {
+    say("You want to go home. Home is safe. Let us tell your support person.");
+  } else {
+    say("Thank you for asking. I am not sure. Can you ask a kind person to help? Or tap a picture.");
+  }
+  document.getElementById("ask").value = "";
+}
+
+document.getElementById("ask").addEventListener("keydown", function (e) {
+  if (e.key === "Enter") { askMe(); }
+});
+
+updateOffline();
+if (!("speechSynthesis" in window)) {
+  document.getElementById("voice-note").textContent = "Voice is not on this device. You can still read the words on the screen, and tap the pictures.";
+}
+</script>
+</body>
+</html>
