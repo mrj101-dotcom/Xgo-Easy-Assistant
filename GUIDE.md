@@ -1,6 +1,6 @@
 # Guide for carers, support workers, and teachers
 
-**How to use Garland Easy Assistant with someone.**
+**How to use Xgo Easy Assistant with someone.**
 
 This guide is for the person helping — a carer, a support worker,
 a teacher, or a family member. Keep it simple. Go slow. Be kind.

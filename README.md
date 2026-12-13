@@ -1,4 +1,4 @@
-# Garland Easy Assistant — Personal Assistant for People with Learning Difficulties
+# Xgo Easy Assistant — Personal Assistant for People with Learning Difficulties
 
 **Price: US$49, one-off. Demo only.**
 
@@ -108,9 +108,29 @@ A web browser. That is all. No API key, no account, no install.
 - Honest limits stay in this README (and API.md where there is one): what needs the buyer's own account or API key to go live, and what runs locally on sample data.
 - Price unchanged: US$49 one-off.
 
+## What's new in v1.3.2 (Dec 2026)
+
+- Gemini upgraded to Gemini 3: default model `gemini-3.8-flash` (1,048,576 token context, 64,000 token output, multimodal text/image/audio/video), pro option `gemini-3-pro`. No Gemini 5 exists as of Dec 2026. Prices and honest limits unchanged.
+
+## What's new in v1.3.1 (Dec 2026)
+
+- **Gemini-ready:** optional Google Gemini support (see below). The app still works fully offline as a demo with no key.
+
+## Gemini (optional — buyer's own key)
+
+With a key, Gemini can answer everyday questions in simple plain language, rephrase a routine into one easy step at a time, and help draft a short message to a support person.
+
+Gemini is Google's multimodal AI — Gemini 3.8 Flash by default (text/image/audio/video in, 1,048,576 token context, 64,000 token output), with Gemini 3 Pro as the pro option. To use it, the buyer gets their own free key from Google AI Studio (https://aistudio.google.com) and puts it in `GEMINI_API_KEY` or the `gemini` block in `config.example.json` — no key is included, and the placeholder is empty on purpose. Full details: GEMINI.md.
+
+No Gemini 5 exists as of Dec 2026 — latest is Gemini 3.8 Flash / Gemini 3 Pro. Updated Dec 2026.
+
+**Honest limits:** Xgo does not beat Gemini on raw capability, model size, or scale. What this product offers instead: a simple offline demo, a one-off price with no subscription, and an app made to help people. Gemini is a separate Google service with its own terms, pricing and limits.
+
+Gemini is optional and the app works offline as a demo without it. No medical advice is given, and no personal data is sent to any API by default.
+
 ## Future-proofing (v1.3.0 — Dec 2026)
 
-- **Version:** 1.3.0. Python tools print it with `--version`; HTML products carry it in this README and in a comment at the top of the file.
+- **Version:** 1.3.2. Python tools print it with `--version`; HTML products carry it in this README and in a comment at the top of the file.
 - **How to run it:** Open easy.html in a browser — no install, works offline. Run the demo first after any change — if the demo works, the product works.
 - **How to update it:** Edit the files in this folder, re-run the demo / checks above, then re-zip the folder. Keep the price and the honest limits in this README the same unless you deliberately change them.
 - **If a platform changes its API:** It uses the browser's built-in speech (speechSynthesis) — a standard browser feature. If a browser drops speech support, the large-text on-screen replies still work; test in a current Chrome / Firefox / Safari.

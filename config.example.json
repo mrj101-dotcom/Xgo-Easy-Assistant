@@ -1,1 +1,41 @@
-{"assistant_name": "Easy Assistant", "evening_routine": ["Play or walk", "Eat dinner", "Get ready for bed"], "favourite_things": ["Music", "Games", "Going outside"], "lunch_routine": ["Eat food", "Drink water", "Rest a little"], "morning_routine": ["Wake up", "Eat breakfast", "Brush teeth", "Get dressed"], "person_name": "Alex", "support_person": "My support worker", "tap_to_talk_mode": false, "theme": {"accent_gold": "#ffcd00", "accent_teal": "#0f766e", "background_navy": "#0b1f3a"}, "version": "1.3.0", "voice_on": true, "voice_rate": 0.85}
+{
+  "assistant_name": "Easy Assistant",
+  "evening_routine": [
+    "Play or walk",
+    "Eat dinner",
+    "Get ready for bed"
+  ],
+  "favourite_things": [
+    "Music",
+    "Games",
+    "Going outside"
+  ],
+  "gemini": {
+    "api_key": "",
+    "endpoint": "https://generativelanguage.googleapis.com/v1beta",
+    "model": "gemini-3.8-flash",
+    "pro_model": "gemini-3-pro"
+  },
+  "lunch_routine": [
+    "Eat food",
+    "Drink water",
+    "Rest a little"
+  ],
+  "morning_routine": [
+    "Wake up",
+    "Eat breakfast",
+    "Brush teeth",
+    "Get dressed"
+  ],
+  "person_name": "Alex",
+  "support_person": "My support worker",
+  "tap_to_talk_mode": false,
+  "theme": {
+    "accent_gold": "#ffcd00",
+    "accent_teal": "#0f766e",
+    "background_navy": "#0b1f3a"
+  },
+  "version": "1.3.2",
+  "voice_on": true,
+  "voice_rate": 0.85
+}
